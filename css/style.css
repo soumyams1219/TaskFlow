@@ -1,0 +1,545 @@
+/* ==========================================================================
+   TaskFlow Stylesheet — Stage 2 (Part 1: Tokens, Base, Header, Summary)
+   Mobile-first design tested at 360px, 768px, and 1280px
+   ========================================================================== */
+
+:root {
+  /* Color palette (high-contrast dark theme inspired by brief reference) */
+  --bg-page: #0f172a;
+  --bg-surface: #1e293b;
+  --bg-surface-alt: #0b1220;
+  --border-subtle: #334155;
+
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+
+  --accent-primary: #2563eb;
+  --accent-primary-hover: #1d4ed8;
+  --focus-ring: #38bdf8;
+
+  --status-pending: #f59e0b;
+  --status-progress: #38bdf8;
+  --status-completed: #22c55e;
+  --danger: #ef4444;
+  --danger-hover: #dc2626;
+
+  /* Spacing & typography */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+
+  --radius-sm: 0.375rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 0.875rem;
+}
+
+/* 1. Reset & Base */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+  color: var(--text-primary);
+  background-color: var(--bg-page);
+}
+
+h1, h2, h3, p {
+  margin: 0;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+/* Clear, visible keyboard focus for all interactive elements */
+:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* Accessibility helpers */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: var(--space-4);
+  z-index: 100;
+  padding: var(--space-2) var(--space-4);
+  background: var(--accent-primary);
+  color: #ffffff;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  top: var(--space-3);
+}
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: var(--space-4);
+}
+
+main.container {
+  display: grid;
+  gap: var(--space-5);
+  padding-block: var(--space-5);
+}
+
+/* 2. Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: 0.55rem 1rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-primary {
+  background-color: var(--accent-primary);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-primary-hover);
+}
+
+.btn-secondary {
+  background-color: var(--bg-surface-alt);
+  border-color: var(--border-subtle);
+  color: var(--text-primary);
+}
+
+.btn-secondary:hover {
+  border-color: var(--text-muted);
+}
+
+.btn-danger {
+  background-color: var(--danger);
+  color: #ffffff;
+}
+
+.btn-danger:hover {
+  background-color: var(--danger-hover);
+}
+
+/* 3. Header (Flexbox) */
+.site-header {
+  background-color: var(--bg-surface);
+  border-bottom: 1px solid var(--border-subtle);
+  padding-block: var(--space-4);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.brand h1 {
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+
+.subtitle {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+/* 4. Live Summary Cards (CSS Grid) */
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.summary-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+}
+
+.summary-card h3 {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-bottom: var(--space-2);
+}
+
+.stat-value {
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+#stat-pending {
+  color: var(--status-pending);
+}
+
+#stat-in-progress {
+  color: var(--status-progress);
+}
+
+#stat-completed {
+  color: var(--status-completed);
+}
+
+/* 5. Feedback Banner */
+.feedback-banner {
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface);
+  font-weight: 500;
+}
+
+.feedback-banner[data-type="success"] {
+  border-color: var(--status-completed);
+  color: #bbf7d0;
+}
+
+.feedback-banner[data-type="error"] {
+  border-color: var(--danger);
+  color: #fecaca;
+}
+
+/* 6. Form & Controls Surfaces */
+.form-section,
+.controls-section,
+.empty-state {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+}
+
+.form-section h2,
+.tasks-header h2 {
+  font-size: 1.125rem;
+  margin-bottom: var(--space-4);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+}
+
+.form-group,
+.control-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.form-group label,
+.control-group label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea,
+.control-group input,
+.control-group select {
+  width: 100%;
+  padding: 0.55rem 0.75rem;
+  background-color: var(--bg-surface-alt);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+}
+
+.form-group textarea {
+  resize: vertical;
+}
+
+.field-error {
+  min-height: 1.1rem;
+  font-size: 0.8125rem;
+  color: #fca5a5;
+}
+
+.input-invalid {
+  border-color: var(--danger);
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+/* 7. Search, Filter & Sort Controls (Flexbox) */
+.controls-bar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.control-actions {
+  display: flex;
+  align-items: flex-end;
+}
+
+.control-actions .btn {
+  width: 100%;
+}
+
+/* 8. Task Cards Grid & Badges */
+.task-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+}
+
+.task-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-3);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+}
+
+.task-card.is-overdue {
+  border-color: var(--danger);
+}
+
+.task-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.task-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  word-break: break-word;
+}
+
+.task-description {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  word-break: break-word;
+}
+
+.task-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  font-size: 0.8rem;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface-alt);
+  font-weight: 600;
+}
+
+.badge-priority-high {
+  border-color: var(--danger);
+  color: #fecaca;
+}
+
+.badge-priority-medium {
+  border-color: var(--status-pending);
+  color: #fde68a;
+}
+
+.badge-priority-low {
+  border-color: var(--status-completed);
+  color: #bbf7d0;
+}
+
+.badge-overdue {
+  border-color: var(--danger);
+  background-color: rgba(239, 68, 68, 0.18);
+  color: #fecaca;
+}
+
+.task-due {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.task-card-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.task-status-group {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.task-status-select {
+  padding: 0.35rem 0.5rem;
+  background-color: var(--bg-surface-alt);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+}
+
+.task-actions {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.task-actions .btn {
+  padding: 0.35rem 0.75rem;
+  font-size: 0.85rem;
+}
+
+/* 9. Empty State, Footer & Dialog */
+.empty-state {
+  text-align: center;
+  padding: var(--space-6) var(--space-4);
+  color: var(--text-secondary);
+}
+
+.empty-state .btn {
+  margin-top: var(--space-3);
+}
+
+.site-footer {
+  border-top: 1px solid var(--border-subtle);
+  padding-block: var(--space-4);
+  margin-top: var(--space-5);
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+dialog {
+  max-width: 420px;
+  width: calc(100% - 2rem);
+  padding: var(--space-5);
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+}
+
+dialog::backdrop {
+  background-color: rgba(2, 6, 23, 0.75);
+}
+
+dialog h2 {
+  font-size: 1.15rem;
+  margin-bottom: var(--space-2);
+}
+
+dialog p {
+  color: var(--text-secondary);
+  margin-bottom: var(--space-4);
+}
+
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-3);
+}
+
+/* 10. Responsive Breakpoints */
+@media (min-width: 768px) {
+  .container {
+    padding-inline: var(--space-5);
+  }
+
+  .summary-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+
+  .form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .form-group-full {
+    grid-column: 1 / -1;
+  }
+
+  .controls-bar {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-end;
+  }
+
+  .control-search {
+    flex: 2 1 240px;
+  }
+
+  .control-group:not(.control-search) {
+    flex: 1 1 140px;
+  }
+
+  .control-actions .btn {
+    width: auto;
+  }
+
+  .task-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1280px) {
+  .brand h1 {
+    font-size: 1.75rem;
+  }
+
+  .task-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
