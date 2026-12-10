@@ -52,7 +52,10 @@ body {
   background-color: var(--bg-page);
 }
 
-h1, h2, h3, p {
+h1,
+h2,
+h3,
+p {
   margin: 0;
 }
 
@@ -542,4 +545,303 @@ dialog p {
   .task-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
+}
+
+/* ==========================================================================
+   TaskFlow — Dashboard Analytics
+   ========================================================================== */
+
+.dashboard-charts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin: 1.5rem 0;
+}
+
+.analytics-card {
+  min-width: 0;
+  padding: 1.5rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  background: linear-gradient(145deg, #1e293b, #172338);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.analytics-card:hover {
+  transform: translateY(-3px);
+  border-color: #475569;
+}
+
+.completion-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.analytics-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.analytics-heading h2 {
+  margin: 0.25rem 0 0;
+  color: var(--text-primary);
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.section-eyebrow {
+  margin: 0;
+  color: #38bdf8;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.analytics-icon {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background: rgba(56, 189, 248, 0.12);
+  color: #38bdf8;
+  font-size: 1.25rem;
+}
+
+.analytics-muted {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+/* Completion Progress Ring */
+
+.completion-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  padding: 0.75rem 0;
+}
+
+.progress-ring {
+  display: grid;
+  place-items: center;
+  width: 155px;
+  height: 155px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: conic-gradient(#22c55e 0%, #334155 0%);
+  transition: background 0.5s ease;
+}
+
+.progress-ring-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 125px;
+  height: 125px;
+  border-radius: 50%;
+  background: #172338;
+}
+
+.progress-ring-inner strong {
+  color: #4ade80;
+  font-size: 2rem;
+  font-weight: 800;
+}
+
+.progress-ring-inner span {
+  margin-top: 0.25rem;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+}
+
+.completion-details p {
+  margin: 0.4rem 0;
+  color: var(--text-secondary);
+}
+
+.completion-details strong {
+  color: var(--text-primary);
+  font-size: 1.15rem;
+}
+
+/* Vertical Bar Charts */
+
+.chart-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: end;
+  gap: 1rem;
+  min-height: 210px;
+  padding: 1rem 0 0.5rem;
+}
+
+.chart-bar-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.55rem;
+  min-width: 0;
+  height: 190px;
+  padding: 0.25rem;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text-primary);
+  text-align: center;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.chart-bar-item:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.chart-bar-value {
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
+.chart-bar-track {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: min(100%, 48px);
+  height: 125px;
+  overflow: hidden;
+  border-radius: 8px 8px 3px 3px;
+  background: #334155;
+}
+
+.chart-bar-fill {
+  display: block;
+  width: 100%;
+  min-height: 0;
+  border-radius: 7px 7px 2px 2px;
+  transition: height 0.45s ease, filter 0.2s ease;
+}
+
+.chart-bar-item:hover .chart-bar-fill {
+  filter: brightness(1.25);
+}
+
+.chart-bar-label {
+  max-width: 100%;
+  color: var(--text-secondary);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.chart-bar-item:hover .chart-bar-label {
+  color: #7dd3fc;
+}
+
+.chart-bar-item:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+.chart-hint {
+  margin: 0.5rem 0 0;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+}
+
+/* Analytics Responsive Layout */
+
+@media (min-width: 1200px) {
+  .dashboard-charts {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .dashboard-charts {
+    grid-template-columns: 1fr;
+  }
+
+  .analytics-card {
+    padding: 1.15rem;
+  }
+
+  .completion-content {
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 400px) {
+  .chart-list {
+    gap: 0.5rem;
+  }
+
+  .chart-bar-label {
+    font-size: 0.65rem;
+  }
+
+  .chart-bar-track {
+    width: 35px;
+  }
+
+  .progress-ring {
+    width: 135px;
+    height: 135px;
+  }
+
+  .progress-ring-inner {
+    width: 109px;
+    height: 109px;
+  }
+}
+
+/* ==========================================================================
+   Colourful Due Date Calendar
+   ========================================================================== */
+
+#task-due-date {
+  color-scheme: dark;
+  min-height: 46px;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid #475569;
+  border-radius: 8px;
+  background-color: #0b1220;
+  color: #f8fafc;
+  cursor: pointer;
+  accent-color: #38bdf8;
+}
+
+#task-due-date::-webkit-calendar-picker-indicator {
+  opacity: 1;
+  cursor: pointer;
+  filter: invert(70%) sepia(70%) saturate(800%) hue-rotate(165deg) brightness(105%);
+  width: 20px;
+  height: 20px;
+}
+
+#task-due-date:hover {
+  border-color: #38bdf8;
+  background-color: #111c30;
+}
+
+#task-due-date:focus {
+  border-color: #38bdf8;
+  outline: 2px solid rgba(56, 189, 248, 0.25);
+  outline-offset: 2px;
+}
+
+#task-due-date::-webkit-datetime-edit,
+#task-due-date::-webkit-datetime-edit-fields-wrapper {
+  color: #f8fafc;
 }

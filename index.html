@@ -49,6 +49,71 @@
       </div>
     </section>
 
+    <!-- Dashboard Analytics -->
+    <section class="dashboard-charts" aria-label="Task analytics">
+
+      <!-- Completion Progress -->
+      <article class="analytics-card completion-card">
+        <div class="analytics-heading">
+          <div>
+            <p class="section-eyebrow">YOUR PRODUCTIVITY</p>
+            <h2>Task Completion</h2>
+          </div>
+          <span class="analytics-icon" aria-hidden="true">↗</span>
+        </div>
+
+        <div class="completion-content">
+          <div class="progress-ring" id="progress-ring" role="img" aria-label="0 percent of tasks completed">
+            <div class="progress-ring-inner">
+              <strong id="completion-percentage">0%</strong>
+              <span>Completed</span>
+            </div>
+          </div>
+
+          <div class="completion-details">
+            <p><strong id="completion-count">0 / 0</strong> tasks completed</p>
+            <p class="analytics-muted">Keep making progress!</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Status Graph -->
+      <article class="analytics-card">
+        <div class="analytics-heading">
+          <div>
+            <p class="section-eyebrow">TASK BREAKDOWN</p>
+            <h2>Tasks by Status</h2>
+          </div>
+          <span class="analytics-icon" aria-hidden="true">▥</span>
+        </div>
+
+        <div id="status-chart" class="chart-list" aria-label="Task counts by status">
+          <p class="analytics-muted">Loading chart...</p>
+        </div>
+
+        <p class="chart-hint">Select a bar to filter your tasks.</p>
+      </article>
+
+      <!-- Category Graph -->
+      <article class="analytics-card">
+        <div class="analytics-heading">
+          <div>
+            <p class="section-eyebrow">WORK DISTRIBUTION</p>
+            <h2>Tasks by Category</h2>
+          </div>
+          <span class="analytics-icon" aria-hidden="true">▤</span>
+        </div>
+
+        <div id="category-chart" class="chart-list" aria-label="Task counts by category">
+          <p class="analytics-muted">Loading chart...</p>
+        </div>
+
+        <p class="chart-hint">Select a bar to filter your tasks.</p>
+      </article>
+
+    </section>
+    <!-- End Dashboard Analytics -->
+
     <!-- Action & Storage Feedback Banner -->
     <div id="feedback-banner" class="feedback-banner" role="status" aria-live="polite" hidden></div>
 

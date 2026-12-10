@@ -54,6 +54,14 @@ const statPendingEl = document.getElementById("stat-pending");
 const statInProgressEl = document.getElementById("stat-in-progress");
 const statCompletedEl = document.getElementById("stat-completed");
 
+
+// Dashboard Analytics Elements
+const progressRing = document.getElementById("progress-ring");
+const completionPercentageEl = document.getElementById("completion-percentage");
+const completionCountEl = document.getElementById("completion-count");
+const statusChartEl = document.getElementById("status-chart");
+const categoryChartEl = document.getElementById("category-chart");
+
 const confirmDialog = document.getElementById("confirm-dialog");
 const confirmDialogMessage = document.getElementById("confirm-dialog-message");
 const confirmCancelBtn = document.getElementById("confirm-cancel-btn");
@@ -398,6 +406,111 @@ function renderSummaryCounts() {
   statCompletedEl.textContent = String(completed);
 }
 
+function renderCompletionProgress() {
+  const total = tasks.length;
+  const completed = tasks.filter(
+    (task) => task.status === "Completed"
+  ).length;
+
+  const percentage = total === 0
+    ? 0
+    : Math.round((completed / total) * 100);
+
+  completionPercentageEl.textContent = `${percentage}%`;
+  completionCountEl.textContent = `${completed} / ${total}`;
+
+  progressRing.style.background =
+    `conic-gradient(#22c55e ${percentage}%, #334155 ${percentage}% 100%)`;
+
+  progressRing.setAttribute(
+    "aria-label",
+    `${percentage}% of tasks completed`
+  );
+}
+
+function createChartRow(label, count, total, color, filterType) {
+  const percentage = total === 0
+    ? 0
+    : Math.round((count / total) * 100);
+
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "chart-bar-item";
+  button.dataset.filterType = filterType;
+  button.dataset.filterValue = label;
+
+  button.setAttribute(
+    "aria-label",
+    `Filter ${label}: ${count} tasks, ${percentage} percent`
+  );
+
+  const value = document.createElement("span");
+  value.className = "chart-bar-value";
+  value.textContent = String(count);
+
+  const track = document.createElement("span");
+  track.className = "chart-bar-track";
+
+  const fill = document.createElement("span");
+  fill.className = "chart-bar-fill";
+
+  fill.style.height =
+    `${count === 0 ? 0 : Math.max(percentage, 5)}%`;
+
+  fill.style.backgroundColor = color;
+
+  track.appendChild(fill);
+
+  const name = document.createElement("span");
+  name.className = "chart-bar-label";
+  name.textContent = label;
+
+  button.append(value, track, name);
+
+  return button;
+}
+
+function renderDashboardCharts() {
+  const total = tasks.length;
+
+  const statusConfig = [
+    { label: "Pending", color: "#f59e0b" },
+    { label: "In Progress", color: "#38bdf8" },
+    { label: "Completed", color: "#22c55e" }
+  ];
+
+  const categoryConfig = [
+    { label: "Work", color: "#818cf8" },
+    { label: "Study", color: "#38bdf8" },
+    { label: "Personal", color: "#34d399" }
+  ];
+
+  statusChartEl.replaceChildren();
+  categoryChartEl.replaceChildren();
+
+  statusConfig.forEach(({ label, color }) => {
+    const count = tasks.filter(
+      (task) => task.status === label
+    ).length;
+
+    statusChartEl.appendChild(
+      createChartRow(label, count, total, color, "status")
+    );
+  });
+
+  categoryConfig.forEach(({ label, color }) => {
+    const count = tasks.filter(
+      (task) => task.category === label
+    ).length;
+
+    categoryChartEl.appendChild(
+      createChartRow(label, count, total, color, "category")
+    );
+  });
+
+  renderCompletionProgress();
+}
+
 function renderTasks() {
   const visibleTasks = getVisibleTasks(tasks, filterState);
   taskListEl.replaceChildren();
@@ -421,6 +534,7 @@ function renderTasks() {
   }
 
   renderSummaryCounts();
+  renderDashboardCharts();
 }
 
 // --------------------------------------------------------------------------
@@ -596,6 +710,31 @@ function handleTaskListChange(event) {
   updateTaskStatus(select.dataset.id, select.value);
 }
 
+function handleChartClick(event) {
+  const button = event.target.closest(".chart-bar-item");
+
+  if (!button) {
+    return;
+  }
+
+  const { filterType, filterValue } = button.dataset;
+
+  if (filterType === "status") {
+    filterStatusInput.value = filterValue;
+  } else if (filterType === "category") {
+    filterCategoryInput.value = filterValue;
+  } else {
+    return;
+  }
+
+  handleFilterChange();
+
+  document.getElementById("tasks-heading")?.scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+}
+
 function handleFilterChange() {
   filterState = {
     search: searchInput.value,
@@ -622,7 +761,9 @@ cancelEditBtn.addEventListener("click", handleCancelForm);
 toggleFormBtn.addEventListener("click", handleToggleForm);
 taskListEl.addEventListener("click", handleTaskListClick);
 taskListEl.addEventListener("change", handleTaskListChange);
-
+// Interactive Dashboard Charts
+statusChartEl.addEventListener("click", handleChartClick);
+categoryChartEl.addEventListener("click", handleChartClick);
 searchInput.addEventListener("input", handleFilterChange);
 filterStatusInput.addEventListener("change", handleFilterChange);
 filterCategoryInput.addEventListener("change", handleFilterChange);
